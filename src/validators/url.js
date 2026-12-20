@@ -44,8 +44,10 @@ const hasValidHost = (value) => {
   if (labels.length === 4 && labels.every((label) => /^\d+$/.test(label))) {
     return labels.every(isValidOctet);
   }
+  // A host name can't contain an empty label (a..b, or a bare dot).
   return labels.every(
-    (label) => !label.startsWith('-') && !label.endsWith('-')
+    (label) =>
+      label.length > 0 && !label.startsWith('-') && !label.endsWith('-')
   );
 };
 
